@@ -1,0 +1,135 @@
+<template>
+    <lightning-card title="Object Hierarchy" icon-name="standard:record">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+
+            <!-- Filters -->
+            <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-combobox
+                        label="Status"
+                        value={selectedStatus}
+                        options={statusOptions}
+                        onchange={handleStatusChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-combobox
+                        label="Sort By"
+                        value={sortBy}
+                        options={sortOptions}
+                        onchange={handleSortChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-combobox
+                        label="Sort Direction"
+                        value={sortDirection}
+                        options={directionOptions}
+                        onchange={handleDirectionChange}>
+                    </lightning-combobox>
+                </div>
+
+            </div>
+
+            <!-- Loading -->
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading records"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <!-- Error -->
+            <template lwc:if={errorMessage}>
+                <div class="slds-text-color_error slds-m-bottom_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <!-- Records table -->
+            <template lwc:if={hasRecords}>
+                <div class="table-container">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">
+                                    <div class="slds-truncate">Name</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate">Record Type</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate">Parent</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate">Status</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate">Created Date</div>
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <template for:each={records} for:item="record">
+                                <tr key={record.recordId}>
+                                    <td>
+                                        <a
+                                            href={record.recordUrl}
+                                            target="_blank">
+                                            {record.name}
+                                        </a>
+                                    </td>
+                                    <td>{record.recordType}</td>
+                                    <td>{record.parentName}</td>
+                                    <td>{record.status}</td>
+                                    <td>
+                                        <lightning-formatted-date-time
+                                            value={record.createdDate}
+                                            year="numeric"
+                                            month="2-digit"
+                                            day="2-digit">
+                                        </lightning-formatted-date-time>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+
+                    </table>
+                </div>
+            </template>
+
+            <!-- Empty state -->
+            <template lwc:if={showEmptyState}>
+                <div class="slds-align_absolute-center slds-p-around_large">
+                    No records found.
+                </div>
+            </template>
+
+            <!-- Footer -->
+            <div class="slds-grid slds-grid_align-center slds-m-top_medium">
+
+                <template lwc:if={hasMoreRecords}>
+                    <lightning-button
+                        label="Load More"
+                        variant="brand"
+                        onclick={handleLoadMore}
+                        disabled={isLoading}>
+                    </lightning-button>
+                </template>
+
+                <template lwc:if={hasRecords}>
+                    <span class="slds-m-left_medium slds-align-middle">
+                        Showing {records.length} records
+                    </span>
+                </template>
+
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

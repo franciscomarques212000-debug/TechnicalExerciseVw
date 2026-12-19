@@ -1,0 +1,26 @@
+.table-container {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+table {
+    min-width: 850px;
+}
+
+th {
+    font-weight: 700;
+    background-color: #f3f3f3;
+}
+
+td {
+    vertical-align: middle;
+}
+
+a {
+    color: #0176d3;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
